@@ -1,0 +1,103 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Arial, sans-serif; color: #fff; }
+  canvas { display: block; position: fixed; left: 0; top: 0; }
+  .half { position: fixed; top: 0; width: 50%; height: 100%; pointer-events: none; overflow: hidden; }
+  #h0 { left: 0; }
+  #h1 { left: 50%; border-left: 2px solid #000; }
+  .hud { position: absolute; top: 12px; left: 12px; text-shadow: 0 0 4px #000; font-size: 15px; }
+  .hud .name { color: #ffb020; font-weight: bold; letter-spacing: 1px; margin-bottom: 4px; }
+  .hpbar { width: 180px; height: 12px; background: #500; border: 1px solid #fff; margin-top: 6px; }
+  .hpf { height: 100%; background: #3c3; width: 100%; }
+  .wpn { margin-top: 6px; color: #9fd8ff; font-size: 14px; }
+  .dash { color: #9fff9f; font-size: 13px; }
+  .rs { margin-top: 6px; color: #ffd27a; font-size: 14px; min-height: 16px; }
+  .cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; border-radius: 50%; box-shadow: 0 0 3px #000; }
+  .cross.hit { background: #ff3030; transform: scale(2); }
+  .fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  #msg { position: fixed; top: 30%; width: 100%; text-align: center; font-size: 28px; font-weight: bold; text-shadow: 0 0 6px #000; pointer-events: none; }
+  #menu { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+    background: radial-gradient(ellipse at center, rgba(40,20,10,0.85) 0%, rgba(0,0,0,0.95) 70%); }
+  .title { font-size: 72px; font-weight: 900; letter-spacing: 6px; margin: 0; color: #ffb020; text-shadow: 0 0 12px rgba(255,140,0,0.7), 0 4px 0 #7a3e00; }
+  .sub { font-size: 14px; letter-spacing: 8px; color: #ccc; margin: 6px 0 36px; }
+  .btn { font-size: 22px; font-weight: bold; letter-spacing: 3px; padding: 14px 56px; border: 2px solid #ffb020; border-radius: 6px;
+    background: linear-gradient(#ff9f1a, #d35400); color: #fff; box-shadow: 0 5px 0 #7a3e00; cursor: pointer; }
+  .btn:hover { filter: brightness(1.12); }
+  .scopeov { position: absolute; inset: 0; display: none; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 0, transparent 150px, #000 151px); }
+  .scopeov::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.7); }
+  .scopeov::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(0,0,0,0.7); }
+  .ctrl { font-size: 13px; color: #bbb; text-align: center; line-height: 1.9; margin-top: 34px; }
+  #menu { background: radial-gradient(circle at 50% 30%, #3a1d0c 0%, #120804 55%, #000 100%); }
+  #menu::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 4px); }
+  .title { animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow {
+    0%, 100% { text-shadow: 0 0 12px rgba(255,140,0,0.6), 0 4px 0 #7a3e00; }
+    50% { text-shadow: 0 0 28px rgba(255,160,40,0.95), 0 4px 0 #7a3e00; }
+  }
+  .btn { transition: transform 0.12s, filter 0.12s, box-shadow 0.12s; min-width: 320px; text-align: center; user-select: none; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.15); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #7a3e00; }
+  .ghost { font-size: 15px; color: #bbb; cursor: pointer; text-decoration: underline; }
+  .ghost:hover { color: #fff; }
+  .panel { background: rgba(0,0,0,0.6); border: 1px solid rgba(255,176,32,0.45); border-radius: 10px;
+    padding: 20px 28px; max-width: 720px; color: #ddd; font-size: 15px; line-height: 1.7; box-shadow: 0 0 30px rgba(255,140,0,0.15); }
+  .panel h2 { margin: 0 0 10px; color: #ffb020; font-size: 22px; letter-spacing: 3px; text-align: center; }
+  .panel ul { margin: 6px 0 0; padding-left: 20px; }
+  .panel li { margin-bottom: 4px; }
+  .kbd { display: inline-block; background: #222; border: 1px solid #777; border-bottom-width: 3px; border-radius: 4px;
+    padding: 0 6px; font-family: monospace; font-size: 13px; color: #fff; }
+
+/* ===== HP / SENTUH ===== */
+.touch-only { display: none; }
+body.touch .touch-only { display: list-item; }
+@media (max-width: 800px) {
+  .title { font-size: 44px; letter-spacing: 3px; }
+  .btn { min-width: 220px; font-size: 18px; padding: 12px 28px; }
+  .panel { font-size: 13px; padding: 12px 16px; }
+  .hud { font-size: 12px; top: 8px; left: 8px; }
+  .hpbar { width: 120px; }
+}
+#menu { z-index: 30; }
+#touch { display: none; position: fixed; inset: 0; z-index: 20; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+#lookArea { position: fixed; top: 0; right: 0; width: 55%; height: 100%; pointer-events: auto; touch-action: none; }
+#joy { position: fixed; left: 22px; bottom: 22px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.35); pointer-events: auto; touch-action: none; }
+#knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: rgba(255,176,32,0.6); }
+.tbtn { position: fixed; pointer-events: auto; touch-action: none; width: 70px; height: 70px; border-radius: 50%; background: rgba(0,0,0,0.45); border: 2px solid #ffb020; color: #fff; font-weight: bold; font-size: 12px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#btnFire { right: 22px; bottom: 22px; width: 92px; height: 92px; background: rgba(211,84,0,0.75); font-size: 14px; }
+#btnJump { right: 130px; bottom: 36px; }
+#btnScope { right: 130px; bottom: 124px; }
+#btnDash { right: 22px; bottom: 130px; }
+#btnWpn { right: 14px; top: 70px; width: 62px; height: 62px; font-size: 11px; }
+#btnPause { right: 14px; top: 12px; width: 50px; height: 50px; font-size: 14px; }
+#rotate { display: none; position: fixed; inset: 0; z-index: 100; background: #000; align-items: center; justify-content: center; font-size: 20px; text-align: center; padding: 20px; }
+@media (orientation: portrait) { body.touch.ingame #rotate { display: flex; } }
+body.touch .ctrl { display: none; }
+
+/* ===== MENU BISA DI-SCROLL DI HP ===== */
+#menu {
+  top: 0; left: 0; right: 0; bottom: 0;
+  height: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#menu > :first-child { margin-top: auto; }
+#menu::after { content: ""; margin-bottom: auto; }
+#menu > * { flex-shrink: 0; }
+#menu .sub { text-align: center; }
+#menu .panel { width: min(720px, 92vw); box-sizing: border-box; }
+@media (max-width: 800px) {
+  #menu .sub { margin: 4px 0 20px; font-size: 12px; letter-spacing: 5px; }
+  #menu .ctrl { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .title { font-size: 36px; letter-spacing: 2px; }
+  .sub { margin: 2px 0 12px; }
+  .panel { padding: 10px 16px; font-size: 12px; line-height: 1.5; }
+  .btn { padding: 10px 28px; font-size: 16px; min-width: 180px; }
+}
+#rotate { text-align: center; line-height: 1.6; }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>AMBAWARZONE</title>
+<link rel="stylesheet" href="ambawarzone.css">
+</head>
+<body>
+
+<div class="half" id="h0">
+  <div class="hud">
+    <div class="name">P1 · WASD + Mouse</div>
+    <div>Kills <span class="k">0</span> &nbsp;|&nbsp; Deaths <span class="d">0</span></div>
+    <div class="hpbar"><div class="hpf"></div></div>
+    <div class="wpn"></div>
+    <div class="dash"></div>
+    <div class="rs"></div>
+  </div>
+  <div class="cross"></div>
+  <div class="fade"></div>
+</div>
+
+<div class="half" id="h1">
+  <div class="hud">
+    <div class="name">P2 · Panah + Enter</div>
+    <div>Kills <span class="k">0</span> &nbsp;|&nbsp; Deaths <span class="d">0</span></div>
+    <div class="hpbar"><div class="hpf"></div></div>
+    <div class="wpn"></div>
+    <div class="dash"></div>
+    <div class="rs"></div>
+  </div>
+  <div class="cross"></div>
+  <div class="fade"></div>
+</div>
+
+<div id="msg"></div>
+
+<div id="touch">
+  <div id="lookArea"></div>
+  <div id="joy"><div id="knob"></div></div>
+  <div class="tbtn" id="btnFire">TEMBAK</div>
+  <div class="tbtn" id="btnScope">SCOPE</div>
+  <div class="tbtn" id="btnJump">LOMPAT</div>
+  <div class="tbtn" id="btnDash">DASH</div>
+  <div class="tbtn" id="btnWpn">SENJATA</div>
+  <div class="tbtn" id="btnPause">II</div>
+</div>
+
+<div id="rotate">Putar HP ke mode landscape untuk bermain</div>
+
+<div id="menu">
+  <h1 class="title">AMBAWARZONE</h1>
+  <div class="sub">1 PC · 2 PEMAIN</div>
+  <div id="mainBtns" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div class="btn" id="soloBtn">1 PEMAIN (vs BOT)</div>
+    <div class="btn" id="duoBtn">2 PEMAIN (1 PC)</div>
+  </div>
+  <div id="howto" style="display:none;flex-direction:column;align-items:center;gap:18px">
+    <div class="panel">
+      <h2>CARA MAIN</h2>
+      <ul>
+        <li>Tujuan: capai <b>10 kill</b> lebih dulu untuk menang.</li>
+        <li>Tembak: <span class="kbd">Klik kiri</span> (P1) atau <span class="kbd">Enter</span> (P2).</li>
+        <li>Tembakan ke kepala memberi damage jauh lebih besar.</li>
+        <li>Bidik: tahan <span class="kbd">Klik kanan</span> (P1) untuk scope. Sniper punya teleskop.</li>
+        <li>Dash: <span class="kbd">Shift</span> untuk meluncur cepat, cooldown 1,2 detik.</li>
+        <li>Ganti senjata: <span class="kbd">1</span> sampai <span class="kbd">4</span> atau scroll mouse.</li>
+        <li>Pause: <span class="kbd">Esc</span>. Suara on/off: <span class="kbd">M</span>.</li>
+        <li class="touch-only">Di HP: joystick kiri untuk gerak, geser layar kanan untuk melihat, tombol di kanan untuk aksi.</li>
+      </ul>
+    </div>
+    <div class="btn" id="goBtn">MULAI MAIN</div>
+    <div class="ghost" id="backBtn">KEMBALI</div>
+  </div>
+  <div class="btn" id="menuBtn" style="display:none">LANJUT</div>
+  <div class="ctrl">
+    <b>P1:</b> WASD gerak · Mouse lihat · Klik kiri tembak · Klik kanan scope · Spasi lompat · Shift dash · Scroll atau 1-4 ganti senjata<br>
+    <b>P2 (mode 2 pemain):</b> Panah gerak & putar · Enter tembak · Shift kanan dash · Numpad 0 lompat · Numpad 1-4 ganti senjata<br>
+    Esc = pause · 10 kill untuk menang
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ambawarzone.js"></script>
+</body>
+</html>
